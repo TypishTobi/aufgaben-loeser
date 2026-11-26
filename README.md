@@ -8,10 +8,10 @@ Kein Fenster, kein Hintergrund, nur der Text und ein kleines „H“.
 
 Unter [Releases](https://github.com/TypishTobi/aufgaben-loeser/releases/latest):
 
-- **Windows:** `Aufgaben-Loeser-Setup-<version>.exe` herunterladen und ausführen.
+- **Windows:** `Aufgaben-Loeser-Setup.exe` herunterladen und ausführen.
   Fehlt Python, lädt der Installer es automatisch von python.org (nur für deinen Benutzer, keine Admin-Rechte nötig).
   Windows SmartScreen warnt eventuell („Unbekannter Herausgeber“) → „Weitere Informationen“ → „Trotzdem ausführen“.
-- **macOS:** `Aufgaben-Loeser-Mac-<version>.zip` herunterladen, entpacken,
+- **macOS:** `Aufgaben-Loeser-Mac.zip` herunterladen, entpacken,
   Rechtsklick auf `Installieren.command` → „Öffnen“. Details in `LIESMICH.txt`.
 
 Danach: Rechtsklick auf das **H** → Einstellungen → API-Key eintragen

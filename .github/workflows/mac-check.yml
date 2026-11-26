@@ -16,7 +16,7 @@ jobs:
 
       - name: Installer ausführen (wie ein Nutzer)
         run: |
-          cd dist && unzip -q Aufgaben-Loeser-Mac-*.zip
+          cd dist && unzip -q Aufgaben-Loeser-Mac.zip
           ls -l Aufgaben-Loeser-Mac
           test -x Aufgaben-Loeser-Mac/Installieren.command
           printf '\n' | bash Aufgaben-Loeser-Mac/Installieren.command

@@ -1,6 +1,6 @@
 """Baut die Installer nach dist/:
-  Aufgaben-Loeser-Setup-<version>.exe   (Windows, braucht Inno Setup 6)
-  Aufgaben-Loeser-Mac-<version>.zip     (macOS, Installieren.command + Programm)
+  Aufgaben-Loeser-Setup.exe   (Windows, braucht Inno Setup 6)
+  Aufgaben-Loeser-Mac.zip     (macOS, Installieren.command + Programm)
 
   python tools/build.py           beide
   python tools/build.py --mac     nur Mac-Zip
@@ -35,7 +35,7 @@ def lf(data):
 
 
 def build_mac(ver):
-    out = os.path.join(DIST, f"Aufgaben-Loeser-Mac-{ver}.zip")
+    out = os.path.join(DIST, "Aufgaben-Loeser-Mac.zip")
     base = "Aufgaben-Loeser-Mac"
     mac = os.path.join(ROOT, "installer", "mac")
 
@@ -80,7 +80,7 @@ def build_win(ver):
         text = open(p, encoding="utf-8-sig").read()
         open(p, "w", encoding="utf-8-sig", newline="\r\n").write(text.replace("\r\n", "\n"))
     subprocess.run([iscc, "/Q", f"/DAppVersion={ver}", os.path.join(win, "setup.iss")], check=True)
-    out = os.path.join(DIST, f"Aufgaben-Loeser-Setup-{ver}.exe")
+    out = os.path.join(DIST, "Aufgaben-Loeser-Setup.exe")
     print("Windows:", out)
     return out
 
