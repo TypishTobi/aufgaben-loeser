@@ -1,0 +1,22 @@
+Aufgaben-Löser für macOS
+========================
+
+Installieren
+1. Rechtsklick (oder Ctrl-Klick) auf „Installieren.command“ → „Öffnen“ → nochmal „Öffnen“.
+   (Ein normaler Doppelklick wird von macOS blockiert, weil die Datei nicht von Apple signiert ist.)
+2. Das Terminal-Fenster zeigt den Fortschritt. Fehlt Python, öffnet sich der Python-Installer –
+   installieren und danach Schritt 1 wiederholen.
+3. Danach einmalig in Systemeinstellungen → Datenschutz & Sicherheit erlauben:
+   • Bedienungshilfen   – für die Hotkeys
+   • Bildschirmaufnahme – für Screenshots und die automatische Textfarbe
+   Dann den Aufgaben-Löser beenden (Rechtsklick auf das H → Beenden) und neu starten.
+
+Starten
+Im Finder: Benutzerordner → Programme → Aufgaben-Löser.
+
+Updates
+Das Programm sucht beim Start automatisch nach neuen Versionen (abschaltbar in den
+Einstellungen → Updates). Rechtsklick auf das H → „Nach Updates suchen“ prüft sofort.
+
+Entfernen
+„Deinstallieren.command“ (liegt auch in ~/Library/Application Support/Aufgaben-Loeser).

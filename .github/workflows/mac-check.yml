@@ -1,0 +1,54 @@
+name: Mac-Prüfung
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Mac-Zip bauen
+        run: python3 tools/build.py --mac
+
+      - name: Installer ausführen (wie ein Nutzer)
+        run: |
+          cd dist && unzip -q Aufgaben-Loeser-Mac-*.zip
+          ls -l Aufgaben-Loeser-Mac
+          test -x Aufgaben-Loeser-Mac/Installieren.command
+          printf '\n' | bash Aufgaben-Loeser-Mac/Installieren.command
+          test -x "$HOME/Applications/Aufgaben-Löser.app/Contents/MacOS/Aufgaben-Loeser"
+          pkill -f "Aufgaben-Loeser/app/launcher.py" || true
+
+      - name: Code prüfen
+        run: |
+          PY="$HOME/Library/Application Support/Aufgaben-Loeser/.venv/bin/python"
+          "$PY" -m pip install -q pyflakes
+          "$PY" -m pyflakes app/overlay_mac.py app/settings_ui.py app/launcher.py app/updater.py
+          "$PY" -c "import sys; sys.path.insert(0, 'app'); import core, settings_ui, updater; print(core.split_hotkey('cmd+alt+h'))"
+
+      - name: Overlay-Selbsttest
+        run: |
+          PY="$HOME/Library/Application Support/Aufgaben-Loeser/.venv/bin/python"
+          "$PY" - <<'EOF'
+          import subprocess, sys
+          p = subprocess.run([sys.executable, "app/overlay_mac.py", "--selftest"], capture_output=True, text=True, timeout=90)
+          print(p.stdout); print(p.stderr, file=sys.stderr)
+          sys.exit(0 if "SELFTEST OK" in p.stdout else 1)
+          EOF
+
+      - name: Einstellungsfenster startet
+        run: |
+          PY="$HOME/Library/Application Support/Aufgaben-Loeser/.venv/bin/python"
+          "$PY" - <<'EOF'
+          import sys, tkinter as tk
+          sys.path.insert(0, "app")
+          import settings_ui
+          root = tk.Tk(); root.withdraw()
+          w = settings_ui.open_settings(root, on_preview=lambda w, h: None, on_reset=lambda: None,
+                                        on_update_check=lambda: None)
+          root.update(); print("Einstellungen OK", w.winfo_exists()); root.destroy()
+          EOF

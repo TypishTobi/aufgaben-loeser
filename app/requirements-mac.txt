@@ -1,0 +1,6 @@
+anthropic
+google-genai
+pillow
+pyobjc-framework-Cocoa
+pyobjc-framework-Quartz
+pyobjc-framework-ApplicationServices
