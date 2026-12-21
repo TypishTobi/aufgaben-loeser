@@ -53,14 +53,26 @@ jobs:
           root.update(); print("Einstellungen OK", w.winfo_exists()); root.destroy()
           EOF
 
-      - name: Einstellungen aus dem Overlay öffnen (echter Aufruf)
+      - name: Einstellungen öffnen – Fenster sichtbar und vorne?
         run: |
           PY="$HOME/Library/Application Support/Aufgaben-Loeser/.venv/bin/python"
-          APPDIR="$HOME/Library/Application Support/Aufgaben-Loeser/app"
-          cd "$APPDIR"
+          cp app/*.py "$HOME/Library/Application Support/Aufgaben-Loeser/app/"
+          cd "$HOME/Library/Application Support/Aufgaben-Loeser/app"
           "$PY" launcher.py --settings > "$RUNNER_TEMP/settings.out" 2>&1 &
           PID=$!
-          sleep 8
-          echo "--- Ausgabe des Einstellungsprozesses:"; cat "$RUNNER_TEMP/settings.out"
-          if kill -0 $PID 2>/dev/null; then echo "Einstellungsfenster-Prozess läuft"; kill $PID; else echo "PROZESS BEENDET"; wait $PID; echo "exit=$?"; exit 1; fi
-          echo "--- Python:"; "$PY" -c "import sys, tkinter; print(sys.version); print('Tk', tkinter.TkVersion)"; "$PY" -c "import sys; print(sys.executable)"
+          sleep 7
+          "$PY" - "$PID" <<'EOF'
+          import sys, Quartz
+          from AppKit import NSWorkspace
+          pid = int(sys.argv[1])
+          wins = Quartz.CGWindowListCopyWindowInfo(Quartz.kCGWindowListOptionOnScreenOnly, Quartz.kCGNullWindowID)
+          mine = [w for w in wins if w.get("kCGWindowOwnerPID") == pid and w.get("kCGWindowAlpha", 1) > 0
+                  and w["kCGWindowBounds"]["Width"] > 200]
+          front = NSWorkspace.sharedWorkspace().frontmostApplication()
+          print("Fenster des Einstellungsprozesses:", [(w.get("kCGWindowName"), w["kCGWindowBounds"]["Width"], w["kCGWindowBounds"]["Height"]) for w in mine])
+          print("Vordergrund-App:", front.localizedName(), front.processIdentifier(), "| erwartet pid", pid)
+          print("sichtbar:", bool(mine), "| vorne:", front.processIdentifier() == pid)
+          sys.exit(0 if mine else 1)
+          EOF
+          echo "--- Ausgabe:"; cat "$RUNNER_TEMP/settings.out"; cat "$HOME/.aufgaben_loeser.log" 2>/dev/null || true
+          kill $PID 2>/dev/null || true

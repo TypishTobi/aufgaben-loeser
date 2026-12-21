@@ -1,5 +1,6 @@
 """Einstellungsfenster (Tkinter) – unter Windows im Overlay, auf dem Mac als eigenes kleines Programm."""
 
+import os
 import sys
 import tkinter as tk
 import tkinter.font as tkfont
@@ -253,12 +254,33 @@ def main_standalone():
         on_update_check=lambda: request("update"),
     )
     win.bind("<Destroy>", lambda e: root.after(50, root.destroy) if e.widget is win else None)
-    if sys.platform == "darwin":
-        try:  # Fenster nach vorne holen
-            from AppKit import NSApplication
-            NSApplication.sharedApplication().activateIgnoringOtherApps_(True)
-        except ImportError:
-            pass
+
+    def bring_front():
+        """Fenster nach vorne holen (macOS lässt Hintergrundprozesse sonst hinter anderen Apps)."""
+        try:
+            win.deiconify()
+            win.lift()
+            win.attributes("-topmost", True)
+            win.focus_force()
+        except tk.TclError:
+            return
+        if sys.platform == "darwin":
+            try:
+                from AppKit import NSApplication, NSRunningApplication
+                NSApplication.sharedApplication().activateIgnoringOtherApps_(True)
+                NSRunningApplication.currentApplication().activateWithOptions_(3)
+            except Exception:  # noqa: BLE001
+                pass
+            try:
+                import subprocess
+                subprocess.run(["osascript", "-e",
+                                f'tell application "System Events" to set frontmost of (first process whose unix id is {os.getpid()}) to true'],
+                               timeout=5, capture_output=True)
+            except Exception:  # noqa: BLE001
+                pass
+
+    for delay in (50, 400, 1200):
+        root.after(delay, bring_front)
     root.mainloop()
 
 

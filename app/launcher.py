@@ -75,8 +75,12 @@ def log_error(where):
 def main():
     args = sys.argv[1:]
     if "--settings" in args:
-        import settings_ui
-        settings_ui.main_standalone()
+        try:
+            import settings_ui
+            settings_ui.main_standalone()
+        except Exception:  # noqa: BLE001
+            log_error("Einstellungsfenster")
+            raise
         return
 
     if not acquire_lock(8.0 if "--restart" in args else 0.0):
