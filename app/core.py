@@ -13,7 +13,7 @@ IS_WIN = sys.platform.startswith("win")
 
 PROVIDERS = ["Gemini (gratis)", "Claude"]
 GEMINI_MODELS = ["auto", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.5-flash",
-                 "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash", "gemini-4-hydrogen"]
+                 "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash", "gemini-4-hydrogen", "gemini-helium"]
 MODELS = ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-fable-5-2"]
 EFFORTS = ["low", "medium", "high", "xhigh", "max"]
 
