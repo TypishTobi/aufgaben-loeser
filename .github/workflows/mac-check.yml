@@ -52,3 +52,15 @@ jobs:
                                         on_update_check=lambda: None)
           root.update(); print("Einstellungen OK", w.winfo_exists()); root.destroy()
           EOF
+
+      - name: Einstellungen aus dem Overlay öffnen (echter Aufruf)
+        run: |
+          PY="$HOME/Library/Application Support/Aufgaben-Loeser/.venv/bin/python"
+          APPDIR="$HOME/Library/Application Support/Aufgaben-Loeser/app"
+          cd "$APPDIR"
+          "$PY" launcher.py --settings > "$RUNNER_TEMP/settings.out" 2>&1 &
+          PID=$!
+          sleep 8
+          echo "--- Ausgabe des Einstellungsprozesses:"; cat "$RUNNER_TEMP/settings.out"
+          if kill -0 $PID 2>/dev/null; then echo "Einstellungsfenster-Prozess läuft"; kill $PID; else echo "PROZESS BEENDET"; wait $PID; echo "exit=$?"; exit 1; fi
+          echo "--- Python:"; "$PY" -c "import sys, tkinter; print(sys.version); print('Tk', tkinter.TkVersion)"; "$PY" -c "import sys; print(sys.executable)"
